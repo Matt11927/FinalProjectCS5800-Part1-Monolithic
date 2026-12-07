@@ -1,9 +1,9 @@
 package web;
 
-import application.PlayerService;
-import application.QuestService;
-import application.ReportService;
-import domain.model.Player;
+import application.*;
+import domain.model.*;
+import infrastructure.QuestMemoryRepository;
+
 import java.util.Scanner;
 
 public class MenuController {
@@ -23,8 +23,9 @@ public class MenuController {
             case 1:
                 System.out.print( "Enter Player Name: " );
                 String playerName = scanner.nextLine();
+                playerService.createPlayer(playerName);
 
-                playerService.createPlayer( playerName );
+                GameManager.getInstance().setCurrentPlayer( playerService.getPlayer( playerName ) );
 
                 System.out.println( "Your Player has been created." );
                 break;
@@ -54,21 +55,36 @@ public class MenuController {
                 break;
 
             case 4:
+                try{
+                System.out.println( "\n Available Quests: ");
+                for( Quest quest : questService.getAllQuests()){
+                    System.out.println( "- " + quest.getQuestName() );
+                }
+
                 System.out.print( "Enter Quest Name: " );
                 questName = scanner.nextLine();
 
                 questService.acceptQuest( questName );
 
                 System.out.println( "Quest accepted." );
+                } catch (IllegalArgumentException e){
+                    System.out.println( "Quest Not Found" );
+                }
                 break;
 
             case 5:
-                System.out.print( "Enter Quest Name: " );
-                questName = scanner.nextLine();
+                try {
+                    System.out.print("Enter Quest Name: ");
+                    questName = scanner.nextLine();
 
-                questService.completeQuest( questName );
+                    questService.completeQuest(questName);
 
-                System.out.println( "Quest completed." );
+                    System.out.println("Quest completed.");
+                } catch (IllegalArgumentException e){
+                    System.out.println( "Quest Not Found" );
+                }catch (IllegalStateException e) {
+                    System.out.println( e.getMessage() );
+                }
                 break;
 
             case 6:
@@ -77,7 +93,11 @@ public class MenuController {
 
                 Player player = playerService.getPlayer( playerName );
 
-                System.out.println( reportService.generatePlayerReport( player ) );
+                if( player == null ){
+                    System.out.println( "Player Not Found" );
+                }else {
+                    System.out.println(reportService.generatePlayerReport(player));
+                }
                 break;
 
             default:

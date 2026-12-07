@@ -6,37 +6,33 @@ participant GameConsole as GC
 participant MenuController as MC
 participant QuestService as QS
 participant QuestRepository as QR
-participant "NotificationManager" as NM
 
 Player -> GC : Select Accept Quest
-GC -> MC : acceptQuest(questName)
+GC -> MC : handleOption(4, scanner)
+
 MC -> QS : acceptQuest(questName)
 
 QS -> QR : findQuest(questName)
 
-alt Quest does not exist (AC-4)
+alt Quest does not exist
+
     QR --> QS : null
+
     QS --> MC : QuestNotFoundException
-    MC --> GC : Error Message
+    MC --> GC : Display Error
     GC --> Player : Quest Not Found
 
-else Quest found
+else Quest Found
 
     QR --> QS : Quest
 
-    QS -> QS : update state to IN_PROGRESS
+    QS -> QS : execute AcceptQuestCommand()
+    QS -> QS : state = IN_PROGRESS
 
-    QS -> NM : notifyObservers("Quest Accepted")
+    QS --> MC : Success
 
-    NM --> QS : Notification Sent
-
-    QS -> QR : saveQuest(quest)
-
-    QR --> QS : Quest Saved
-
-    QS --> MC : Quest Accepted
-    MC --> GC : Success Message
-    GC --> Player : Quest Accepted Successfully
+    MC --> GC : Display Success
+    GC --> Player : Quest Accepted
 
 end
 

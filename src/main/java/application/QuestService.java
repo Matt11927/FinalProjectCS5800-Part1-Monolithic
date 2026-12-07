@@ -1,9 +1,12 @@
 package application;
 
+import domain.model.Player;
 import domain.questCommands.*;
 import domain.questFactories.QuestFactory;
 import domain.model.Quest;
 import infrastructure.QuestRepository;
+
+import java.util.Collection;
 
 public class QuestService {
 
@@ -41,7 +44,20 @@ public class QuestService {
     }
 
     public void completeQuest( String questName ) {
-        new CompleteQuestCommand( findQuest( questName ) ).execute();
+
+        Quest quest = findQuest(questName);
+        new CompleteQuestCommand(quest).execute();
+
+        Player player = GameManager.getInstance().getCurrentPlayer();
+
+        if (player != null) {
+            player.addXP(quest.getQuestReward().getXPReward());
+            player.addGold(quest.getQuestReward().getGoldReward());
+        }
     }
+    public Collection<Quest> getAllQuests() {
+        return questRepository.getAllQuests();
+    }
+
 
 }

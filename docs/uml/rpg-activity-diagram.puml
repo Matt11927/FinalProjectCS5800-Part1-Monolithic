@@ -1,36 +1,56 @@
 @startuml
-'https://plantuml.com/activity-diagram-beta
+'https://plantuml.com/activity-diagram
+title RPG Quest Management System - Activity
 
+|Player|
 start
 
-:Player selects quest;
+repeat
 
-if (Quest exists?) then (Yes)
+:Display Main Menu;
+:Select Menu Option;
 
-    :Accept Quest;
-    :Change state to IN_PROGRESS;
-    :Notify Player;
+if (Exit Selected?) then (yes)
 
-    if (Quest completed?) then (Yes)
+    stop
 
-        :Calculate Reward;
-        :Award XP;
-        :Award Gold;
-        :Change state to COMPLETED;
+else (no)
+
+    |System|
+    :Process Selected Option;
+
+    if (Create Player) then (yes)
+
+        :Create Player;
+
+    elseif (Create Basic Quest)
+
+        :Create Basic Quest;
+
+    elseif (Create Epic Quest)
+
+        :Create Epic Quest;
+
+    elseif (Accept Quest)
+
+        :Change State to IN_PROGRESS;
         :Notify Player;
 
-    else (No)
+    elseif (Complete Quest)
 
-        :Continue Quest;
+        :Calculate Reward;
+        :Award XP and Gold;
+        :Change State to COMPLETED;
+        :Notify Player;
+
+    else (View Report)
+
+        :Generate Player Report;
 
     endif
 
-else (No)
-
-    :Display Error Message;
-
 endif
 
-stop
+repeat while (Return To Menu)
 
 @enduml

@@ -1,4 +1,6 @@
 package domain.notifications;
 
-public class QuestObserver {
+public interface QuestObserver {
+
+    void update(String message);
 }

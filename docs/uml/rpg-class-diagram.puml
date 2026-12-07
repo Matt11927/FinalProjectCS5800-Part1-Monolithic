@@ -1,0 +1,217 @@
+@startuml
+'https://plantuml.com/class-diagram
+
+package web {
+
+    class GameConsole {
+        + displayMenu() : void
+        + getUserInput() : int
+    }
+
+    class MenuController {
+        + processMenuSelection() : void
+    }
+}
+
+package application {
+
+    class GameManager <<Singleton>> {
+        - instance : GameManager
+
+        + getInstance() : GameManager
+        + startGame() : void
+        + exitGame() : void
+    }
+
+    class PlayerService {
+        + createPlayer(playerName : String) : Player
+        + getPlayer(playerName : String) : Player
+    }
+
+    class QuestService {
+        + createQuest() : Quest
+        + acceptQuest() : void
+        + completeQuest() : void
+    }
+
+    class ReportService {
+        + generatePlayerReport() : String
+    }
+
+    class NotificationService {
+        + sendNotification(message : String) : void
+    }
+}
+
+package domain.model {
+
+    class Player {
+        - playerName : String
+        - xp : int
+        - gold : double
+
+        + Player(playerName : String)
+        + addXP(amount : int) : void
+        + addGold(amount : double) : void
+        + getPlayerName() : String
+        + getXP() : int
+        + getGold() : double
+    }
+
+    class Quest {
+        - questName : String
+        - description : String
+        - state : QuestState
+        - reward : Reward
+
+        + Quest(questName : String, description : String)
+        + accept() : void
+        + complete() : void
+        + getQuestName() : String
+    }
+
+    class Reward {
+        - xpReward : int
+        - goldReward : double
+
+        + Reward(xpReward : int, goldReward : double)
+        + getXPReward() : int
+        + getGoldReward() : double
+    }
+}
+
+package domain.factories {
+
+    class QuestFactory <<Factory>> {
+        + createQuest() : Quest
+    }
+}
+
+package domain.commands {
+
+    interface Command {
+        + execute() : void
+    }
+
+    class AcceptQuestCommand {
+        + execute() : void
+    }
+
+    class CompleteQuestCommand {
+        + execute() : void
+    }
+}
+
+package domain.rewards {
+
+    interface RewardStrategy <<Strategy>> {
+        + calculateReward() : Reward
+    }
+
+    class BasicRewardStrategy {
+        + calculateReward() : Reward
+    }
+
+    class EpicRewardStrategy {
+        + calculateReward() : Reward
+    }
+}
+
+package domain.notifications {
+
+    interface QuestObserver <<Observer>> {
+        + update(message : String) : void
+    }
+
+    class NotificationManager {
+        + addObserver(observer : QuestObserver) : void
+        + notifyObservers(message : String) : void
+    }
+}
+
+package domain.state {
+
+    interface QuestState <<State>> {
+        + acceptQuest() : void
+        + completeQuest() : void
+    }
+
+    class AvailableState {
+        + acceptQuest() : void
+    }
+
+    class InProgressState {
+        + completeQuest() : void
+    }
+
+    class CompletedState
+}
+
+package domain.decorators {
+
+    abstract class QuestDecorator <<Decorator>> {
+        - decoratedQuest : Quest
+
+        + getDescription() : String
+    }
+
+    class EpicQuestDecorator {
+        + getDescription() : String
+    }
+}
+
+package infrastructure {
+
+    interface PlayerRepository {
+        + savePlayer(player : Player) : void
+        + findPlayer(name : String) : Player
+    }
+
+    interface QuestRepository {
+        + saveQuest(quest : Quest) : void
+        + findQuest(name : String) : Quest
+    }
+
+    class InMemoryPlayerRepository
+
+    class InMemoryQuestRepository
+}
+
+GameConsole --> MenuController
+
+MenuController --> PlayerService
+MenuController --> QuestService
+MenuController --> ReportService
+
+GameManager --> PlayerService
+GameManager --> QuestService
+GameManager --> NotificationService
+
+PlayerService --> PlayerRepository
+QuestService --> QuestRepository
+QuestService --> QuestFactory
+QuestService --> RewardStrategy
+
+Player "1" --> "*" Quest
+Quest --> Reward
+Quest --> QuestState
+
+Command <|.. AcceptQuestCommand
+Command <|.. CompleteQuestCommand
+
+RewardStrategy <|.. BasicRewardStrategy
+RewardStrategy <|.. EpicRewardStrategy
+
+QuestState <|.. AvailableState
+QuestState <|.. InProgressState
+QuestState <|.. CompletedState
+
+QuestObserver <|.. NotificationManager
+
+QuestDecorator --> Quest
+QuestDecorator <|-- EpicQuestDecorator
+
+PlayerRepository <|.. InMemoryPlayerRepository
+QuestRepository <|.. InMemoryQuestRepository
+
+@enduml

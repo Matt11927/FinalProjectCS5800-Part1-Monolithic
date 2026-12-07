@@ -1,0 +1,36 @@
+@startuml
+'https://plantuml.com/activity-diagram-beta
+
+start
+
+:Player selects quest;
+
+if (Quest exists?) then (Yes)
+
+    :Accept Quest;
+    :Change state to IN_PROGRESS;
+    :Notify Player;
+
+    if (Quest completed?) then (Yes)
+
+        :Calculate Reward;
+        :Award XP;
+        :Award Gold;
+        :Change state to COMPLETED;
+        :Notify Player;
+
+    else (No)
+
+        :Continue Quest;
+
+    endif
+
+else (No)
+
+    :Display Error Message;
+
+endif
+
+stop
+
+@enduml

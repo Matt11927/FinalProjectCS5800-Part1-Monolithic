@@ -1,4 +1,10 @@
 package infrastructure;
 
-public class QuestRepository {
+import domain.model.Quest;
+
+public interface QuestRepository {
+
+    void saveQuest(Quest quest);
+
+    Quest findQuest(String questName);
 }

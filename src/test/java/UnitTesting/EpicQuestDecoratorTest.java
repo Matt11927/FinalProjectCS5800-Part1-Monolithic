@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class EpicQuestDecoratorTest {
+public class EpicQuestDecoratorTest {
 
     @Test
     void addsEpicDescriptionToQuest() {

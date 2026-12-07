@@ -1,0 +1,26 @@
+@startuml
+
+left to right direction
+
+actor Player
+
+rectangle "RPG Quest Management System" {
+
+  usecase "UC-1 Create\nPlayer" as UC1
+  usecase "UC-2 Create\nQuest" as UC2
+  usecase "UC-3 Accept\nQuest" as UC3
+  usecase "UC-4 Complete\nQuest" as UC4
+  usecase "UC-5 Generate\nPlayer Report" as UC5
+  usecase "UC-6 Notify\nPlayer" as UC6
+}
+
+Player --> UC1
+Player --> UC2
+Player --> UC3
+Player --> UC4
+Player --> UC5
+
+UC6 ..> UC3 : <<extend>>
+UC6 ..> UC4 : <<extend>>
+
+@enduml

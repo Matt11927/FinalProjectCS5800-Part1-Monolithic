@@ -1,4 +1,10 @@
 package domain.state;
 
-public class QuestState {
+public interface QuestState {
+
+    QuestState acceptQuest();
+
+    QuestState completeQuest();
+
+    String getStateName();
 }

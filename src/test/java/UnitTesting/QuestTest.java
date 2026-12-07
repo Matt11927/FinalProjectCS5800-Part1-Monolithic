@@ -35,14 +35,33 @@ class QuestTest {
 
     @Test
     void questCanBeCompleted() {
+
         Quest quest = new Quest(
                 "Dragon Hunt",
                 "Defeat the dragon",
                 new Reward(100, 50)
         );
 
+        quest.accept();
+
         quest.complete();
 
         assertEquals("COMPLETED", quest.getState());
     }
+
+    @Test
+    void availableQuestCannotBeCompleted() {
+
+        Quest quest = new Quest(
+                "Dragon Hunt",
+                "Defeat the dragon",
+                new Reward(100, 50)
+        );
+
+        assertThrows(
+                IllegalStateException.class,
+                quest::complete
+        );
+    }
+
 }

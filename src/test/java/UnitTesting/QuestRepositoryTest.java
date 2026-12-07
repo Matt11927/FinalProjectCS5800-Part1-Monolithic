@@ -2,7 +2,7 @@ package UnitTesting;
 
 import domain.model.Quest;
 import domain.model.Reward;
-import infrastructure.InMemoryQuestRepository;
+import infrastructure.QuestMemoryRepository;
 
 import org.junit.jupiter.api.Test;
 
@@ -13,25 +13,18 @@ class QuestRepositoryTest {
     @Test
     void saveAndFindQuest() {
 
-        InMemoryQuestRepository repository =
-                new InMemoryQuestRepository();
+        QuestMemoryRepository repository = new QuestMemoryRepository();
 
-        Quest quest = new Quest(
-                "Dragon Hunt",
-                "Defeat the dragon",
+        Quest quest = new Quest( "Dragon Hunt", "Defeat the dragon",
                 new Reward(100, 50)
         );
 
-        repository.saveQuest(quest);
+        repository.saveQuest( quest );
 
-        Quest foundQuest =
-                repository.findQuest("Dragon Hunt");
+        Quest foundQuest = repository.findQuest( "Dragon Hunt" );
 
-        assertNotNull(foundQuest);
+        assertNotNull( foundQuest );
 
-        assertEquals(
-                "Dragon Hunt",
-                foundQuest.getQuestName()
-        );
+        assertEquals( "Dragon Hunt", foundQuest.getQuestName() );
     }
 }

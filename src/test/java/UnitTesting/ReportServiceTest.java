@@ -11,23 +11,16 @@ public class ReportServiceTest {
     @Test
     void generatesPlayerReport() {
 
-        Player player =
-                new Player("CatNap");
+        Player player = new Player( "CatNap" );
 
-        player.addXP(100);
-        player.addGold(50);
+        player.addXP( 100 );
+        player.addGold( 50 );
 
-        ReportService service =
-                new ReportService();
+        ReportService service = new ReportService();
 
-        String report =
-                service.generatePlayerReport(
-                        player
-                );
+        String report = service.generatePlayerReport( player );
 
-        assertTrue(
-                report.contains("CatNap")
-        );
+        assertTrue( report.contains( "CatNap" ) );
     }
 
 }

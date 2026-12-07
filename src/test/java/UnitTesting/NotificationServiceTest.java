@@ -12,25 +12,17 @@ public class NotificationServiceTest {
     @Test
     void sendsNotificationToObserver() {
 
-        NotificationManager manager =
-                new NotificationManager();
+        NotificationManager manager = new NotificationManager();
 
-        NotificationService service =
-                new NotificationService(manager);
+        NotificationService service = new NotificationService(manager);
 
-        ConsoleQuestObserver observer =
-                new ConsoleQuestObserver();
+        ConsoleQuestObserver observer = new ConsoleQuestObserver();
 
-        service.registerObserver(observer);
+        service.registerObserver( observer );
 
-        service.sendNotification(
-                "Quest Accepted"
-        );
+        service.sendNotification( "Quest Accepted" );
 
-        assertEquals(
-                "Quest Accepted",
-                observer.getLastMessage()
-        );
+        assertEquals( "Quest Accepted", observer.getLatestNotification() );
     }
 
 }

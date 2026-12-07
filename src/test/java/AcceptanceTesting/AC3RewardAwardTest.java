@@ -11,16 +11,10 @@ class AC3RewardAwardTest {
     @Test
     void rewardContainsXpAndGold() {
 
-        Reward reward =
-                new BasicRewardStrategy()
-                        .calculateReward();
+        Reward reward = new BasicRewardStrategy().calculateReward();
 
-        assertTrue(
-                reward.getXPReward() > 0
-        );
+        assertTrue( reward.getXPReward() > 0 );
 
-        assertTrue(
-                reward.getGoldReward() > 0
-        );
+        assertTrue( reward.getGoldReward() > 0 );
     }
 }

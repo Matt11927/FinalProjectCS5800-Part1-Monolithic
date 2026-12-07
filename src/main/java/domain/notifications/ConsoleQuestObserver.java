@@ -1,20 +1,15 @@
 package domain.notifications;
 
-public class ConsoleQuestObserver
-        implements QuestObserver {
+public class ConsoleQuestObserver implements QuestObserver {
 
-    private String lastMessage;
+    private String latestNotification;
 
     @Override
-    public void update(String message) {
-        lastMessage = message;
+    public void update( String message ) {
+        latestNotification = message;
 
-        System.out.println(
-                "Notification: " + message
-        );
+        System.out.println( "Notification: " + message );
     }
 
-    public String getLastMessage() {
-        return lastMessage;
-    }
+    public String getLatestNotification() { return latestNotification; }
 }

@@ -4,7 +4,7 @@ import domain.model.Player;
 
 public interface PlayerRepository {
 
-    void savePlayer(Player player);
+    void savePlayer( Player player );
 
-    Player findPlayer(String playerName);
+    Player findPlayer( String playerName );
 }

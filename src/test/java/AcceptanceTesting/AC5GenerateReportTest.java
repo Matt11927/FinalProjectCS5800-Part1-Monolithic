@@ -12,22 +12,15 @@ class AC5GenerateReportTest {
     @Test
     void reportContainsPlayerInformation() {
 
-        Player player =
-                new Player("Matthew");
+        Player player = new Player( "CatNap" );
 
-        player.addXP(100);
-        player.addGold(50);
+        player.addXP( 100 );
+        player.addGold( 50 );
 
-        ReportService service =
-                new ReportService();
+        ReportService service = new ReportService();
 
-        String report =
-                service.generatePlayerReport(
-                        player
-                );
+        String report = service.generatePlayerReport( player );
 
-        assertTrue(
-                report.contains("Matthew")
-        );
+        assertTrue( report.contains( "CatNap" ) );
     }
 }

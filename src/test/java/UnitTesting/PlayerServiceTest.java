@@ -2,7 +2,7 @@ package UnitTesting;
 
 import application.PlayerService;
 import domain.model.Player;
-import infrastructure.InMemoryPlayerRepository;
+import infrastructure.PlayerMemoryRepository;
 
 import org.junit.jupiter.api.Test;
 
@@ -13,21 +13,14 @@ public class PlayerServiceTest {
     @Test
     void createAndRetrievePlayer() {
 
-        PlayerService service =
-                new PlayerService(
-                        new InMemoryPlayerRepository()
-                );
+        PlayerService service = new PlayerService( new PlayerMemoryRepository() );
 
-        service.createPlayer("Matthew");
+        service.createPlayer( "CatNap" );
 
-        Player player =
-                service.getPlayer("Matthew");
+        Player player = service.getPlayer("CatNap");
 
-        assertNotNull(player);
+        assertNotNull( player );
 
-        assertEquals(
-                "Matthew",
-                player.getPlayerName()
-        );
+        assertEquals( "CatNap", player.getPlayerName() );
     }
 }

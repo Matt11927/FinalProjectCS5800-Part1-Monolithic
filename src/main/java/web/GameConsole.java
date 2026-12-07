@@ -3,9 +3,8 @@ package web;
 import application.PlayerService;
 import application.QuestService;
 import application.ReportService;
-import domain.model.Player;
-import infrastructure.InMemoryPlayerRepository;
-import infrastructure.InMemoryQuestRepository;
+import infrastructure.PlayerMemoryRepository;
+import infrastructure.QuestMemoryRepository;
 
 import java.util.Scanner;
 
@@ -13,161 +12,45 @@ public class GameConsole {
 
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
+        Scanner scanner = new Scanner( System.in );
 
-        PlayerService playerService =
-                new PlayerService(
-                        new InMemoryPlayerRepository()
-                );
+        PlayerService playerService = new PlayerService( new PlayerMemoryRepository() );
 
-        QuestService questService =
-                new QuestService(
-                        new InMemoryQuestRepository()
-                );
+        QuestService questService = new QuestService( new QuestMemoryRepository() );
 
-        ReportService reportService =
-                new ReportService();
+        ReportService reportService = new ReportService();
+
+        MenuController menuController = new MenuController( playerService, questService, reportService );
 
         boolean running = true;
-
         while (running) {
 
-            System.out.println("\n=========================");
-            System.out.println("RPG QUEST MANAGEMENT");
-            System.out.println("=========================");
-            System.out.println("1. Create Player");
-            System.out.println("2. Create Basic Quest");
-            System.out.println("3. Accept Quest");
-            System.out.println("4. Complete Quest");
-            System.out.println("5. View Player");
-            System.out.println("6. Exit");
-            System.out.print("Select option: ");
+            displayMenu();
 
             int option = scanner.nextInt();
             scanner.nextLine();
 
-            switch (option) {
-
-                case 1:
-
-                    System.out.print(
-                            "Player Name: "
-                    );
-
-                    String playerName =
-                            scanner.nextLine();
-
-                    playerService.createPlayer(
-                            playerName
-                    );
-
-                    System.out.println(
-                            "Player created."
-                    );
-
-                    break;
-
-                case 2:
-
-                    System.out.print(
-                            "Quest Name: "
-                    );
-
-                    String questName =
-                            scanner.nextLine();
-
-                    System.out.print(
-                            "Description: "
-                    );
-
-                    String description =
-                            scanner.nextLine();
-
-                    questService.createBasicQuest(
-                            questName,
-                            description
-                    );
-
-                    System.out.println(
-                            "Quest created."
-                    );
-
-                    break;
-
-                case 3:
-
-                    System.out.print(
-                            "Quest Name: "
-                    );
-
-                    questName =
-                            scanner.nextLine();
-
-                    questService.acceptQuest(
-                            questName
-                    );
-
-                    System.out.println(
-                            "Quest accepted."
-                    );
-
-                    break;
-
-                case 4:
-
-                    System.out.print(
-                            "Quest Name: "
-                    );
-
-                    questName =
-                            scanner.nextLine();
-
-                    questService.completeQuest(
-                            questName
-                    );
-
-                    System.out.println(
-                            "Quest completed."
-                    );
-
-                    break;
-
-                case 5:
-
-                    System.out.print(
-                            "Player Name: "
-                    );
-
-                    playerName =
-                            scanner.nextLine();
-
-                    Player player =
-                            playerService.getPlayer(
-                                    playerName
-                            );
-
-                    System.out.println(
-                            reportService
-                                    .generatePlayerReport(
-                                            player
-                                    )
-                    );
-
-                    break;
-
-                case 6:
-
-                    running = false;
-                    break;
-
-                default:
-
-                    System.out.println(
-                            "Invalid option."
-                    );
+            if (option == 7) {
+                running = false;
+            } else {
+                menuController.handleOption( option, scanner );
             }
         }
 
         scanner.close();
+    }
+
+    private static void displayMenu() {
+        System.out.println("\n=========================");
+        System.out.println("RPG QUEST MANAGEMENT");
+        System.out.println("=========================");
+        System.out.println("1. Create Player");
+        System.out.println("2. Create Basic Quest");
+        System.out.println("3. Create Epic Quest");
+        System.out.println("4. Accept Quest");
+        System.out.println("5. Complete Quest");
+        System.out.println("6. View Player Report");
+        System.out.println("7. Exit");
+        System.out.print("Select option: ");
     }
 }

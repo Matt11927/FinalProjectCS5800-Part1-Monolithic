@@ -1,10 +1,14 @@
 package domain.rewards;
+
 import domain.model.Reward;
 
 public class EpicRewardStrategy implements RewardStrategy {
 
     @Override
     public Reward calculateReward() {
-        return new Reward(500, 250);
+        int rewardXp = 500;
+        double rewardGold = 250;
+
+        return new Reward( rewardXp , rewardGold );
     }
 }

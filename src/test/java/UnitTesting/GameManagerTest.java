@@ -10,13 +10,11 @@ public class GameManagerTest {
     @Test
     void onlyOneInstanceExists() {
 
-        GameManager manager1 =
-                GameManager.getInstance();
+        GameManager manager1 = GameManager.getInstance();
 
-        GameManager manager2 =
-                GameManager.getInstance();
+        GameManager manager2 = GameManager.getInstance();
 
-        assertSame(manager1, manager2);
+        assertSame (manager1, manager2 );
     }
 
 }

@@ -12,21 +12,14 @@ public class NotificationManagerTest {
     @Test
     void observerReceivesNotification() {
 
-        NotificationManager manager =
-                new NotificationManager();
+        NotificationManager manager = new NotificationManager();
 
-        ConsoleQuestObserver observer =
-                new ConsoleQuestObserver();
+        ConsoleQuestObserver observer = new ConsoleQuestObserver();
 
-        manager.addObserver(observer);
+        manager.addObserver( observer );
 
-        manager.notifyObservers(
-                "Quest Accepted"
-        );
+        manager.notifyObservers( "Quest Accepted" );
 
-        assertEquals(
-                "Quest Accepted",
-                observer.getLastMessage()
-        );
+        assertEquals( "Quest Accepted", observer.getLatestNotification() );
     }
 }

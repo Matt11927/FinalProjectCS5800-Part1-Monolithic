@@ -1,8 +1,7 @@
 package application;
 
-import domain.commands.AcceptQuestCommand;
-import domain.commands.CompleteQuestCommand;
-import domain.factories.QuestFactory;
+import domain.questCommands.*;
+import domain.questFactories.QuestFactory;
 import domain.model.Quest;
 import infrastructure.QuestRepository;
 
@@ -10,65 +9,39 @@ public class QuestService {
 
     private final QuestRepository questRepository;
 
-    public QuestService(
-            QuestRepository questRepository) {
-
+    public QuestService( QuestRepository questRepository ) {
         this.questRepository = questRepository;
     }
 
-    public void createBasicQuest(
-            String questName,
-            String description) {
-
-        Quest quest =
-                QuestFactory.createBasicQuest(
-                        questName,
-                        description
-                );
-
-        questRepository.saveQuest(quest);
+    public void createBasicQuest( String questName, String questDetails ) {
+        saveQuest( QuestFactory.createBasicQuest( questName, questDetails ) );
     }
 
-    public void createEpicQuest(
-            String questName,
-            String description) {
-
-        Quest quest =
-                QuestFactory.createEpicQuest(
-                        questName,
-                        description
-                );
-
-        questRepository.saveQuest(quest);
+    public void createEpicQuest( String questName, String questDetails) {
+        saveQuest( QuestFactory.createEpicQuest( questName, questDetails ) );
     }
 
-    public Quest getQuest(String questName) {
-
-        return questRepository.findQuest(
-                questName
-        );
+    private void saveQuest( Quest quest ) {
+        questRepository.saveQuest( quest );
     }
 
-    public void acceptQuest(String questName) {
+    private Quest findQuest( String questName ) {
+        Quest quest = questRepository.findQuest( questName );
 
-        Quest quest =
-                questRepository.findQuest(
-                        questName
-                );
-
-        new AcceptQuestCommand(quest)
-                .execute();
+        if( quest == null ){
+            throw new IllegalArgumentException( "Quest not Found" );
+        }else
+            return quest;
     }
 
-    public void completeQuest(
-            String questName) {
+    public Quest getQuest( String questName ) { return findQuest( questName ); }
 
-        Quest quest =
-                questRepository.findQuest(
-                        questName
-                );
-
-        new CompleteQuestCommand(quest)
-                .execute();
+    public void acceptQuest( String questName ) {
+        new AcceptQuestCommand( findQuest( questName ) ).execute();
     }
+
+    public void completeQuest( String questName ) {
+        new CompleteQuestCommand( findQuest( questName ) ).execute();
+    }
+
 }

@@ -1,21 +1,18 @@
 package domain.model;
-import domain.state.AvailableState;
-import domain.state.QuestState;
+
+import domain.state.*;
 
 public class Quest {
 
     private String questName;
-    private String description;
-    private Reward reward;
+    private String questDetails;
+    private Reward questReward;
     private QuestState state;
 
-    public Quest(String questName,
-                 String description,
-                 Reward reward) {
-
+    public Quest( String questName, String questDetails, Reward questReward ) {
         this.questName = questName;
-        this.description = description;
-        this.reward = reward;
+        this.questDetails = questDetails;
+        this.questReward = questReward;
         this.state = new AvailableState();
     }
 
@@ -27,19 +24,12 @@ public class Quest {
         state = state.completeQuest();
     }
 
-    public String getQuestName() {
-        return questName;
-    }
+    public String getQuestName() { return questName; }
 
-    public String getDescription() {
-        return description;
-    }
+    public String getQuestDetails() { return questDetails; }
 
-    public Reward getReward() {
-        return reward;
-    }
+    public Reward getQuestReward() { return questReward; }
 
-    public String getState() {
-        return state.getStateName();
-    }
+    public String getState() { return state.getStateName(); }
+
 }

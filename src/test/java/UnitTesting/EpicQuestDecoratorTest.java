@@ -1,6 +1,6 @@
 package UnitTesting;
 
-import domain.decorator.EpicQuestDecorator;
+import domain.questDecorators.EpicQuestDecorator;
 import domain.model.Quest;
 import domain.model.Reward;
 
@@ -13,18 +13,12 @@ public class EpicQuestDecoratorTest {
     @Test
     void addsEpicDescriptionToQuest() {
 
-        Quest quest = new Quest(
-                "Dragon Hunt",
-                "Defeat the dragon",
+        Quest quest = new Quest( "Dragon Hunt", "Defeat the dragon",
                 new Reward(100, 50)
         );
 
-        EpicQuestDecorator decoratedQuest =
-                new EpicQuestDecorator(quest);
+        EpicQuestDecorator decoratedQuest = new EpicQuestDecorator( quest );
 
-        assertTrue(
-                decoratedQuest.getDescription()
-                        .contains("EPIC QUEST BONUS")
-        );
+        assertTrue( decoratedQuest.getQuestDetails().contains( "EPIC QUEST BONUS" ) );
     }
 }

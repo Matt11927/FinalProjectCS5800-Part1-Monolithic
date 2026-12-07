@@ -1,29 +1,29 @@
 package domain.model;
 
 public class Player {
+
     private String playerName;
-    private int xp;
-    private double gold;
+    private int playerXp;
+    private double playerGold;
 
     public Player( String playerName ) {
         this.playerName = playerName;
-        this.xp = 0;
-        this.gold = 0.0;
-    }
-    public void addXP( int amount ) {
-        this.xp += amount;
-    }
-    public void addGold( double amount ) {
-        this.gold += amount;
+        this.playerXp = 0;
+        this.playerGold = 0.0;
     }
 
-    public String getPlayerName() {
-        return playerName;
+    public void addXP( int amount ) {
+        this.playerXp += amount;
     }
-    public int getXP() {
-        return xp;
+
+    public void addGold( double amount ) {
+        this.playerGold += amount;
     }
-    public double getGold() {
-        return gold;
-    }
+
+    public String getPlayerName() { return playerName; }
+
+    public int getXP() { return playerXp; }
+
+    public double getGold() { return playerGold; }
+
 }

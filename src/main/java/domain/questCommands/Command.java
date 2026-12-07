@@ -1,5 +1,6 @@
-package domain.commands;
+package domain.questCommands;
 
 public interface Command {
+
     void execute();
 }

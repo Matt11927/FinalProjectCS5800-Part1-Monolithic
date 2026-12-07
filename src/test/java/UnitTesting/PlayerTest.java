@@ -8,19 +8,19 @@ public class PlayerTest {
 
     @Test
     void playerGainsXp() {
-        Player player = new Player("CatNap");
+        Player player = new Player( "CatNap" );
 
-        player.addXP(100);
+        player.addXP( 100 );
 
-        assertEquals(100, player.getXP());
+        assertEquals( 100 , player.getXP() );
     }
 
     @Test
     void playerGainsGold() {
-        Player player = new Player("CatNap");
+        Player player = new Player( "CatNap" );
 
-        player.addGold(50.0);
+        player.addGold( 50.0 );
 
-        assertEquals(50.0, player.getGold());
+        assertEquals( 50.0 , player.getGold() );
     }
 }

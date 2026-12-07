@@ -12,7 +12,7 @@ public class QuestStateTest {
 
         QuestState newState = state.acceptQuest();
 
-        assertTrue(newState instanceof InProgressState);
+        assertTrue( newState instanceof InProgressState );
     }
 
     @Test
@@ -22,7 +22,7 @@ public class QuestStateTest {
 
         QuestState newState = state.completeQuest();
 
-        assertTrue(newState instanceof CompletedState);
+        assertTrue( newState instanceof CompletedState );
     }
 
     @Test
@@ -32,6 +32,6 @@ public class QuestStateTest {
 
         QuestState newState = state.completeQuest();
 
-        assertTrue(newState instanceof CompletedState);
+        assertTrue( newState instanceof CompletedState );
     }
 }

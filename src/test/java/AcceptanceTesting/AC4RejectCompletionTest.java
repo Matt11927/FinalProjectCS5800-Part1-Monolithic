@@ -12,16 +12,9 @@ class AC4RejectCompletionTest {
     @Test
     void cannotCompleteAvailableQuest() {
 
-        Quest quest =
-                new Quest(
-                        "Dragon Hunt",
-                        "Defeat the dragon",
-                        new Reward(100, 50)
-                );
+        Quest quest = new Quest( "Dragon Hunt", "Defeat the dragon",
+                new Reward(100, 50) );
 
-        assertThrows(
-                IllegalStateException.class,
-                quest::complete
-        );
+        assertThrows( IllegalStateException.class, quest::complete );
     }
 }
